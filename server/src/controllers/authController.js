@@ -103,7 +103,14 @@ exports.getMe = async (req, res) => {
 
         res.json({
             success: true,
-            user
+            user: {
+                id: user.id,
+                email: user.email,
+                fullName: user.full_name,
+                phone: user.phone,
+                role: user.role,
+                createdAt: user.created_at
+            }
         });
 
     } catch (error) {

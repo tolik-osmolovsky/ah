@@ -1,19 +1,7 @@
-// Загрузка дашборда инструктора
-document.addEventListener('DOMContentLoaded', async () => {
-    if (currentUser && currentUser.role === 'instructor') {
-        await loadInstructorDashboard();
-    }
-});
-
 async function loadInstructorDashboard() {
     try {
-        const token = localStorage.getItem('token');
-        
-        // Загружаем расписание
         const scheduleResponse = await fetch(`${API_URL}/instructor/schedule?startDate=${getToday()}&endDate=${getWeekEnd()}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (scheduleResponse.ok) {
@@ -23,9 +11,7 @@ async function loadInstructorDashboard() {
         
         // Загружаем студентов
         const studentsResponse = await fetch(`${API_URL}/instructor/students`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (studentsResponse.ok) {
@@ -96,13 +82,9 @@ async function markAttendance(scheduleId, status) {
     if (!confirm(`Отметить занятие как ${status === 'completed' ? 'проведенное' : 'пропущенное'}?`)) return;
     
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/schedule/${scheduleId}/attendance`, {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify({ status })
         });
         
@@ -122,13 +104,9 @@ async function cancelLesson(scheduleId) {
     if (reason === null) return;
     
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/schedule/${scheduleId}/cancel`, {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify({ reason })
         });
         
@@ -143,16 +121,34 @@ async function cancelLesson(scheduleId) {
     }
 }
 
-function viewStudentProgress(studentId) {
-    window.location.href = `/student-progress.html?id=${studentId}`;
-}
+async function viewStudentProgress(studentId) {
+    try {
+        const response = await fetch(`${API_URL}/instructor/students/${studentId}/progress`, {
+            headers: getAuthHeaders()
+        });
 
-function getToday() {
-    return new Date().toISOString().split('T')[0];
-}
+        if (!response.ok) {
+            alert('Не удалось загрузить прогресс');
+            return;
+        }
 
-function getWeekEnd() {
-    const date = new Date();
-    date.setDate(date.getDate() + 7);
-    return date.toISOString().split('T')[0];
+        const data = await response.json();
+        const stats = data.progress || [];
+        const attendance = data.attendance || {};
+
+        let text = `Курсант: ${data.student?.full_name || '—'}\n\n`;
+        text += `Занятий: ${attendance.total_lessons || 0}, посещено: ${attendance.attended || 0}\n\n`;
+
+        if (stats.length === 0) {
+            text += 'Прогресс пока не отмечен';
+        } else {
+            stats.forEach(item => {
+                text += `${item.skill_type}: ${item.average_score}% (${item.total_entries} оценок)\n`;
+            });
+        }
+
+        alert(text);
+    } catch (error) {
+        alert('Ошибка соединения');
+    }
 }

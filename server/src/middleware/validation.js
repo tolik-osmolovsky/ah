@@ -23,7 +23,7 @@ const registerValidation = [
     body('email').isEmail().withMessage('Неверный формат email'),
     body('password').isLength({ min: 6 }).withMessage('Пароль должен быть минимум 6 символов'),
     body('fullName').notEmpty().withMessage('Имя обязательно'),
-    body('phone').optional().isMobilePhone().withMessage('Неверный формат телефона'),
+    body('phone').optional({ values: 'falsy' }).trim(),
     body('role').isIn(['student', 'instructor']).withMessage('Неверная роль')
 ];
 

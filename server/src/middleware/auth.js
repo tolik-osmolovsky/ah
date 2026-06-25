@@ -32,7 +32,24 @@ const checkRole = (roles) => {
     };
 };
 
+const optionalAuth = (req, res, next) => {
+    const authHeader = req.headers.authorization;
+
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+        const token = authHeader.split(' ')[1];
+        if (token && token !== 'null' && token !== 'undefined') {
+            const decoded = verifyToken(token);
+            if (decoded) {
+                req.user = decoded;
+            }
+        }
+    }
+
+    next();
+};
+
 module.exports = {
     authenticate,
-    checkRole
+    checkRole,
+    optionalAuth
 };

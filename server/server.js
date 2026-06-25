@@ -8,7 +8,14 @@ const path = require('path');
 const app = express();
 
 // Middleware
-app.use(helmet());
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+            'script-src-attr': ["'unsafe-inline'"]
+        }
+    }
+}));
 app.use(cors({
     origin: '*',
     credentials: true
@@ -25,12 +32,16 @@ const authRoutes = require('./src/routes/auth');
 const scheduleRoutes = require('./src/routes/schedule');
 const instructorRoutes = require('./src/routes/instructor');
 const adminRoutes = require('./src/routes/admin');
+const studentRoutes = require('./src/routes/student');
+const feedbackRoutes = require('./src/routes/feedback');
 
 // Роуты API
 app.use('/api/auth', authRoutes);
 app.use('/api/schedule', scheduleRoutes);
 app.use('/api/instructor', instructorRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/student', studentRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 // Главная страница
 app.get('/', (req, res) => {

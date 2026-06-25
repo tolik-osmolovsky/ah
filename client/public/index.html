@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ДОСААФ - Автошкола Гомель</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
     <nav class="navbar">
@@ -19,12 +20,12 @@
                 <a href="#" class="nav-link" data-page="feedback">Обратная связь</a>
             </div>
             <div class="nav-auth" id="navAuth">
-                <button class="btn btn-outline" onclick="showLogin()">Войти</button>
-                <button class="btn btn-primary" onclick="showRegister()">Регистрация</button>
+                <button class="btn btn-outline" id="loginBtn">Войти</button>
+                <button class="btn btn-primary" id="registerBtn">Регистрация</button>
             </div>
             <div class="nav-user" id="navUser" style="display:none">
                 <span class="user-name" id="userName">Имя</span>
-                <button class="btn btn-danger btn-sm" onclick="logout()">Выйти</button>
+                <button class="btn btn-danger btn-sm" id="logoutBtn">Выйти</button>
             </div>
         </div>
     </nav>
@@ -53,6 +54,58 @@
                             <p>Полная статистика ваших успехов</p>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <div id="studentDashboard" class="dashboard container" style="display:none">
+                <h2>Личный кабинет курсанта</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Ближайшие занятия</h3>
+                        <div id="studentSchedule"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Мой прогресс</h3>
+                        <div id="studentProgress"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Посещаемость</h3>
+                        <div id="studentAttendance"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="instructorDashboard" class="dashboard container" style="display:none">
+                <h2>Кабинет инструктора</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Расписание на неделю</h3>
+                        <div id="instructorSchedule"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Мои курсанты</h3>
+                        <div id="instructorStudents"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminDashboard" class="dashboard container" style="display:none">
+                <h2>Админ-панель</h2>
+                <div class="admin-section">
+                    <h3>Пользователи</h3>
+                    <div id="adminUsers"></div>
+                </div>
+                <div class="admin-section">
+                    <h3>Инструкторы</h3>
+                    <div id="adminInstructors"></div>
+                </div>
+                <div class="admin-section">
+                    <h3>Курсанты</h3>
+                    <div id="adminStudents"></div>
+                </div>
+                <div class="admin-section">
+                    <h3>Обратная связь</h3>
+                    <div id="adminFeedback"></div>
                 </div>
             </div>
         </section>
@@ -90,7 +143,7 @@
     <!-- Модальные окна -->
     <div id="loginModal" class="modal" style="display:none">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <span class="close" id="closeLoginModal">&times;</span>
             <h2>Вход в систему</h2>
             <form id="loginForm">
                 <div class="form-group">
@@ -109,7 +162,7 @@
 
     <div id="registerModal" class="modal" style="display:none">
         <div class="modal-content">
-            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <span class="close" id="closeRegisterModal">&times;</span>
             <h2>Регистрация</h2>
             <form id="registerForm">
                 <div class="form-group">
@@ -147,7 +200,10 @@
         </div>
     </footer>
 
-    <script src="/js/main.js"></script>
-    <script src="/js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/instructor.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>

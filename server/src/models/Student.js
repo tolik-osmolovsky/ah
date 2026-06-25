@@ -98,6 +98,20 @@ class Student {
         const result = await pool.query(query, [studentId]);
         return result.rows[0];
     }
+
+    static async getAll() {
+        const query = `
+            SELECT s.*, u.full_name, u.email, u.phone,
+                   iu.full_name as instructor_name
+            FROM students s
+            JOIN users u ON s.user_id = u.id
+            LEFT JOIN instructors i ON s.instructor_id = i.id
+            LEFT JOIN users iu ON i.user_id = iu.id
+            ORDER BY u.full_name
+        `;
+        const result = await pool.query(query);
+        return result.rows;
+    }
 }
 
 module.exports = Student;

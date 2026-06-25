@@ -1,40 +1,38 @@
-// Обработчик входа
+async function onAuthSuccess(data) {
+    localStorage.setItem('token', data.token);
+    currentUser = normalizeUser(data.user);
+    updateNavForUser();
+    closeModal(loginModal);
+    closeModal(registerModal);
+    document.getElementById('loginForm')?.reset();
+    document.getElementById('registerForm')?.reset();
+    document.getElementById('loginError').style.display = 'none';
+    document.getElementById('registerError').style.display = 'none';
+    showPage('home');
+    await initRoleDashboard();
+}
+
+// ========== ВХОД ==========
 document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    const email = document.getElementById('loginEmail').value;
+
+    const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
     const errorDiv = document.getElementById('loginError');
-    
+
     try {
         const response = await fetch(`${API_URL}/auth/login`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
         });
-        
+
         const data = await response.json();
-        
+
         if (response.ok) {
-            localStorage.setItem('token', data.token);
-            currentUser = data.user;
-            updateUIForLoggedInUser();
-            closeModal('loginModal');
-            document.getElementById('loginForm').reset();
-            errorDiv.style.display = 'none';
-            
-            // Редирект в зависимости от роли
-            if (data.user.role === 'admin') {
-                window.location.href = '/admin.html';
-            } else if (data.user.role === 'instructor') {
-                window.location.href = '/instructor.html';
-            } else {
-                window.location.href = '/student.html';
-            }
+            await onAuthSuccess(data);
         } else {
-            errorDiv.textContent = data.error || 'Ошибка входа';
+            errorDiv.textContent = data.error || data.errors?.[0]?.message || 'Ошибка входа';
             errorDiv.style.display = 'block';
         }
     } catch (error) {
@@ -43,39 +41,30 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     }
 });
 
-// Обработчик регистрации
+// ========== РЕГИСТРАЦИЯ ==========
 document.getElementById('registerForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    const fullName = document.getElementById('registerName').value;
-    const email = document.getElementById('registerEmail').value;
-    const phone = document.getElementById('registerPhone').value;
+
+    const fullName = document.getElementById('registerName').value.trim();
+    const email = document.getElementById('registerEmail').value.trim();
+    const phone = document.getElementById('registerPhone').value.trim();
     const password = document.getElementById('registerPassword').value;
     const role = document.getElementById('registerRole').value;
     const errorDiv = document.getElementById('registerError');
-    
+
     try {
         const response = await fetch(`${API_URL}/auth/register`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ fullName, email, phone, password, role })
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ fullName, email, phone: phone || undefined, password, role })
         });
-        
+
         const data = await response.json();
-        
+
         if (response.ok) {
-            localStorage.setItem('token', data.token);
-            currentUser = data.user;
-            updateUIForLoggedInUser();
-            closeModal('registerModal');
-            document.getElementById('registerForm').reset();
-            errorDiv.style.display = 'none';
-            alert('Регистрация успешна!');
-            window.location.reload();
+            await onAuthSuccess(data);
         } else {
-            errorDiv.textContent = data.error || 'Ошибка регистрации';
+            errorDiv.textContent = data.error || data.errors?.[0]?.message || 'Ошибка регистрации';
             errorDiv.style.display = 'block';
         }
     } catch (error) {

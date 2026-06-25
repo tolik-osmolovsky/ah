@@ -1,19 +1,8 @@
 // Загрузка дашборда курсанта
-document.addEventListener('DOMContentLoaded', async () => {
-    if (currentUser && currentUser.role === 'student') {
-        await loadStudentDashboard();
-    }
-});
-
 async function loadStudentDashboard() {
     try {
-        const token = localStorage.getItem('token');
-        
-        // Загружаем ближайшие занятия
         const scheduleResponse = await fetch(`${API_URL}/student/schedule?startDate=${getToday()}&endDate=${getWeekEnd()}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (scheduleResponse.ok) {
@@ -23,9 +12,7 @@ async function loadStudentDashboard() {
         
         // Загружаем прогресс
         const progressResponse = await fetch(`${API_URL}/student/progress`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (progressResponse.ok) {
@@ -35,9 +22,7 @@ async function loadStudentDashboard() {
         
         // Загружаем статистику посещаемости
         const attendanceResponse = await fetch(`${API_URL}/student/attendance`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (attendanceResponse.ok) {

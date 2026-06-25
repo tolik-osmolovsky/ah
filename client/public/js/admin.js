@@ -1,10 +1,4 @@
 // Загрузка админ-панели
-document.addEventListener('DOMContentLoaded', async () => {
-    if (currentUser && currentUser.role === 'admin') {
-        await loadAdminPanel();
-    }
-});
-
 async function loadAdminPanel() {
     // Загружаем пользователей
     await loadUsers();
@@ -18,11 +12,8 @@ async function loadAdminPanel() {
 
 async function loadUsers() {
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/admin/users`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (response.ok) {
@@ -78,11 +69,8 @@ function renderUsers(users) {
 
 async function loadInstructors() {
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/admin/instructors`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (response.ok) {
@@ -135,11 +123,8 @@ function renderInstructors(instructors) {
 
 async function loadStudents() {
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/admin/students`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (response.ok) {
@@ -192,11 +177,8 @@ function renderStudents(students) {
 
 async function loadFeedback() {
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/admin/feedback`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (response.ok) {
@@ -254,12 +236,9 @@ async function deleteUser(userId) {
     if (!confirm('Удалить пользователя?')) return;
     
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/admin/users/${userId}`, {
             method: 'DELETE',
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
+            headers: getAuthHeaders()
         });
         
         if (response.ok) {
@@ -275,13 +254,9 @@ async function deleteUser(userId) {
 
 async function updateFeedback(feedbackId, status) {
     try {
-        const token = localStorage.getItem('token');
         const response = await fetch(`${API_URL}/admin/feedback/${feedbackId}`, {
             method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify({ status })
         });
         
