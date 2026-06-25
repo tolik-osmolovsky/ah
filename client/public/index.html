@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДОСААФ - Автошкола Гомель</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="/assets/logo.png" alt="ДОСААФ" class="logo" onerror="this.style.display='none'">
+                <span class="brand-text">ДОСААФ Гомель</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active" data-page="home">Главная</a>
+                <a href="#" class="nav-link" data-page="schedule">Расписание</a>
+                <a href="#" class="nav-link" data-page="feedback">Обратная связь</a>
+            </div>
+            <div class="nav-auth" id="navAuth">
+                <button class="btn btn-outline" onclick="showLogin()">Войти</button>
+                <button class="btn btn-primary" onclick="showRegister()">Регистрация</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display:none">
+                <span class="user-name" id="userName">Имя</span>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Добро пожаловать в ДОСААФ Гомель</h1>
+                    <p>Лучшая автошкола города с современным автопарком и опытными инструкторами</p>
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>🚗 Современный автопарк</h3>
+                            <p>Новые автомобили для комфортного обучения</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>👨‍🏫 Опытные инструктора</h3>
+                            <p>Профессиональные преподаватели с многолетним стажем</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📅 Умное расписание</h3>
+                            <p>Автоматическое планирование занятий</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📊 Отслеживание прогресса</h3>
+                            <p>Полная статистика ваших успехов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedulePage" class="page" style="display:none">
+            <div class="container">
+                <h2>Расписание занятий</h2>
+                <div id="scheduleContent">
+                    <p>Для просмотра расписания войдите в систему</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedbackPage" class="page" style="display:none">
+            <div class="container">
+                <h2>Обратная связь</h2>
+                <form id="feedbackForm" class="feedback-form">
+                    <div class="form-group">
+                        <label for="feedbackSubject">Тема</label>
+                        <input type="text" id="feedbackSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackMessage">Сообщение</label>
+                        <textarea id="feedbackMessage" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+                <div id="feedbackSuccess" style="display:none" class="alert alert-success">
+                    Сообщение отправлено!
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальные окна -->
+    <div id="loginModal" class="modal" style="display:none">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход в систему</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+            <div id="loginError" class="alert alert-danger" style="display:none"></div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal" style="display:none">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>ФИО</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="registerPhone">
+                </div>
+                <div class="form-group">
+                    <label>Пароль (мин. 6 символов)</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>Роль</label>
+                    <select id="registerRole">
+                        <option value="student">Курсант</option>
+                        <option value="instructor">Инструктор</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+            <div id="registerError" class="alert alert-danger" style="display:none"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ДОСААФ Гомель. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

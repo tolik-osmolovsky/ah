@@ -1,0 +1,118 @@
+/* Админ-панель */
+.admin-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    min-height: 80vh;
+}
+
+.admin-sidebar {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-sidebar h3 {
+    color: #1a2a4a;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #ffd700;
+    padding-bottom: 0.5rem;
+}
+
+.admin-sidebar ul {
+    list-style: none;
+}
+
+.admin-sidebar li {
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.admin-sidebar li:hover {
+    background: #f4f4f4;
+}
+
+.admin-sidebar li.active {
+    background: #ffd700;
+    color: #1a2a4a;
+    font-weight: bold;
+}
+
+.admin-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+    background: #f4f4f4;
+    font-weight: 600;
+    color: #1a2a4a;
+}
+
+.admin-table tr:hover {
+    background: #f9f9f9;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.admin-actions button {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+}
+
+.badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.badge-admin {
+    background: #dc3545;
+    color: white;
+}
+
+.badge-instructor {
+    background: #ffd700;
+    color: #1a2a4a;
+}
+
+.badge-student {
+    background: #28a745;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-sidebar {
+        order: 2;
+    }
+    
+    .admin-content {
+        order: 1;
+    }
+}
