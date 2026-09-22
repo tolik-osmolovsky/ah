@@ -6,11 +6,12 @@ const {
     getStudents,
     getStudentProgress,
     updateStudentProgress,
-    getReport
+    getReport,
 } = require('../controllers/instructorController');
 const { authenticate, checkRole } = require('../middleware/auth');
+const { validate, progressValidation } = require('../middleware/validation');
 
-// Все роуты требуют авторизации и роли инструктора
+// Все роуты требуют авторизации и роли инструктора (или админа)
 router.use(authenticate);
 router.use(checkRole(['instructor', 'admin']));
 
@@ -24,12 +25,12 @@ router.get('/schedule', getSchedule);
 router.get('/students', getStudents);
 
 // Прогресс курсанта
-router.get('/students/:studentId/progress', getStudentProgress);
+router.get('/students/:studentId/progress', validate(progressValidation.slice(0, 1)), getStudentProgress);
 
 // Обновление прогресса
-router.post('/students/:studentId/progress', updateStudentProgress);
+router.post('/students/:studentId/progress', validate(progressValidation), updateStudentProgress);
 
-// Отчеты
+// Отчёты
 router.get('/reports', getReport);
 
 module.exports = router;

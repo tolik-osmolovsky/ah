@@ -1,23 +1,26 @@
-/* Админ-панель */
+/* ========== АДМИН-ПАНЕЛЬ ========== */
 .admin-container {
     display: grid;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 240px 1fr;
     gap: 2rem;
-    min-height: 80vh;
+    min-height: 70vh;
 }
 
 .admin-sidebar {
-    background: white;
+    background: var(--surface);
     padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px var(--shadow);
+    height: fit-content;
+    border-top: 4px solid var(--gold);
 }
 
 .admin-sidebar h3 {
-    color: #1a2a4a;
-    margin-bottom: 1.5rem;
-    border-bottom: 2px solid #ffd700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--gold);
     padding-bottom: 0.5rem;
+    font-size: 1.1rem;
 }
 
 .admin-sidebar ul {
@@ -27,92 +30,189 @@
 .admin-sidebar li {
     padding: 10px 15px;
     margin-bottom: 5px;
-    border-radius: 4px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.25s;
+    color: var(--text);
 }
 
 .admin-sidebar li:hover {
-    background: #f4f4f4;
+    background: var(--surface-2);
+    transform: translateX(4px);
 }
 
 .admin-sidebar li.active {
-    background: #ffd700;
-    color: #1a2a4a;
+    background: var(--gold);
+    color: var(--navy);
     font-weight: bold;
 }
 
 .admin-content {
-    background: white;
+    background: var(--surface);
     padding: 2rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px var(--shadow);
+    min-width: 0;
+}
+
+.admin-content h3 {
+    color: var(--navy);
+    margin-bottom: 1rem;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-header h3 {
+    margin: 0;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 .admin-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 1rem;
+    font-size: 14px;
 }
 
 .admin-table th,
 .admin-table td {
-    padding: 12px;
+    padding: 10px 12px;
     text-align: left;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
 }
 
 .admin-table th {
-    background: #f4f4f4;
+    background: var(--surface-2);
     font-weight: 600;
-    color: #1a2a4a;
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+[data-theme='dark'] .admin-table th {
+    color: var(--gold);
 }
 
 .admin-table tr:hover {
-    background: #f9f9f9;
+    background: var(--surface-2);
 }
 
-.admin-actions {
-    display: flex;
-    gap: 5px;
-}
-
-.admin-actions button {
-    padding: 4px 10px;
+.admin-table .btn-sm {
+    padding: 4px 9px;
     font-size: 0.8rem;
+    margin: 0 2px;
+    border-radius: 10px;
 }
 
+/* Значки */
 .badge {
     padding: 3px 10px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
 }
 
-.badge-admin {
-    background: #dc3545;
-    color: white;
+.badge-admin { background: var(--danger); color: white; }
+.badge-instructor { background: var(--gold); color: var(--navy); }
+.badge-student { background: var(--success); color: white; }
+.badge-new { background: #ff6b6b; color: white; }
+.badge-read { background: var(--info); color: white; }
+
+/* Статистика */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
 }
 
-.badge-instructor {
-    background: #ffd700;
-    color: #1a2a4a;
+.stat-card {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.25s;
 }
 
-.badge-student {
-    background: #28a745;
-    color: white;
+.stat-card:hover {
+    transform: translateY(-4px);
 }
 
+.stat-number {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+[data-theme='dark'] .stat-number {
+    color: var(--gold);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.error {
+    color: var(--danger);
+    padding: 10px;
+}
+
+/* Модальные окна админки */
+.modal .form-group {
+    margin-bottom: 0.9rem;
+}
+
+/* Адаптивность */
 @media (max-width: 768px) {
     .admin-container {
         grid-template-columns: 1fr;
     }
-    
+
     .admin-sidebar {
         order: 2;
     }
-    
+
     .admin-content {
         order: 1;
+        padding: 1.2rem;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }

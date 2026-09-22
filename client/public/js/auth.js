@@ -10,6 +10,12 @@ async function onAuthSuccess(data) {
     document.getElementById('registerError').style.display = 'none';
     showPage('home');
     await initRoleDashboard();
+    toast(`Добро пожаловать, ${currentUser.fullName}! 🎉`, 'success');
+}
+
+function showFormError(errorDiv, text) {
+    errorDiv.textContent = text;
+    errorDiv.style.display = 'block';
 }
 
 // ========== ВХОД ==========
@@ -20,24 +26,27 @@ document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     const password = document.getElementById('loginPassword').value;
     const errorDiv = document.getElementById('loginError');
 
+    errorDiv.style.display = 'none';
+
     try {
         const response = await fetch(`${API_URL}/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
+            body: JSON.stringify({ email, password }),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
             await onAuthSuccess(data);
         } else {
-            errorDiv.textContent = data.error || data.errors?.[0]?.message || 'Ошибка входа';
-            errorDiv.style.display = 'block';
+            showFormError(
+                errorDiv,
+                data.error || data.errors?.[0]?.message || 'Ошибка входа'
+            );
         }
     } catch (error) {
-        errorDiv.textContent = 'Ошибка соединения с сервером';
-        errorDiv.style.display = 'block';
+        showFormError(errorDiv, 'Ошибка соединения с сервером');
     }
 });
 
@@ -52,23 +61,31 @@ document.getElementById('registerForm')?.addEventListener('submit', async (e) =>
     const role = document.getElementById('registerRole').value;
     const errorDiv = document.getElementById('registerError');
 
+    errorDiv.style.display = 'none';
+
+    if (password.length < 6) {
+        showFormError(errorDiv, 'Пароль должен быть минимум 6 символов');
+        return;
+    }
+
     try {
         const response = await fetch(`${API_URL}/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fullName, email, phone: phone || undefined, password, role })
+            body: JSON.stringify({ fullName, email, phone: phone || undefined, password, role }),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
             await onAuthSuccess(data);
         } else {
-            errorDiv.textContent = data.error || data.errors?.[0]?.message || 'Ошибка регистрации';
-            errorDiv.style.display = 'block';
+            showFormError(
+                errorDiv,
+                data.error || data.errors?.[0]?.message || 'Ошибка регистрации'
+            );
         }
     } catch (error) {
-        errorDiv.textContent = 'Ошибка соединения с сервером';
-        errorDiv.style.display = 'block';
+        showFormError(errorDiv, 'Ошибка соединения с сервером');
     }
 });

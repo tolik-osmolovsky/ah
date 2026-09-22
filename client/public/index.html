@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Автошкола ДОСААФ Гомель — расписание занятий, кабинеты курсанта и инструктора, отслеживание прогресса">
     <title>ДОСААФ - Автошкола Гомель</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
@@ -11,26 +12,31 @@
     <nav class="navbar">
         <div class="container">
             <div class="nav-brand">
-                <img src="/assets/logo.png" alt="ДОСААФ" class="logo" onerror="this.style.display='none'">
-                <span class="brand-text">ДОСААФ Гомель</span>
+                <span class="brand-text">🚘 ДОСААФ Гомель</span>
             </div>
             <div class="nav-menu" id="navMenu">
                 <a href="#" class="nav-link active" data-page="home">Главная</a>
                 <a href="#" class="nav-link" data-page="schedule">Расписание</a>
+                <a href="#" class="nav-link" data-page="quiz">🚦 Тест ПДД</a>
                 <a href="#" class="nav-link" data-page="feedback">Обратная связь</a>
+                <a href="#" class="nav-link" data-page="admin" id="adminNavLink" style="display:none;">⚙️ Админ-панель</a>
             </div>
-            <div class="nav-auth" id="navAuth">
-                <button class="btn btn-outline" id="loginBtn">Войти</button>
-                <button class="btn btn-primary" id="registerBtn">Регистрация</button>
-            </div>
-            <div class="nav-user" id="navUser" style="display:none">
-                <span class="user-name" id="userName">Имя</span>
-                <button class="btn btn-danger btn-sm" id="logoutBtn">Выйти</button>
+            <div class="nav-tools">
+                <button class="btn btn-icon" id="themeToggle" type="button" title="Тёмная тема">🌙</button>
+                <div class="nav-auth" id="navAuth">
+                    <button class="btn btn-outline" id="loginBtn" type="button">Войти</button>
+                    <button class="btn btn-primary" id="registerBtn" type="button">Регистрация</button>
+                </div>
+                <div class="nav-user" id="navUser" style="display:none">
+                    <span class="user-name" id="userName">Имя</span>
+                    <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">Выйти</button>
+                </div>
             </div>
         </div>
     </nav>
 
     <main>
+        <!-- Главная страница -->
         <section id="homePage" class="page active">
             <div class="hero">
                 <div class="container">
@@ -47,7 +53,7 @@
                         </div>
                         <div class="feature-card">
                             <h3>📅 Умное расписание</h3>
-                            <p>Автоматическое планирование занятий</p>
+                            <p>Автоматическое планирование занятий без пересечений</p>
                         </div>
                         <div class="feature-card">
                             <h3>📊 Отслеживание прогресса</h3>
@@ -57,9 +63,14 @@
                 </div>
             </div>
 
+            <!-- Кабинет курсанта -->
             <div id="studentDashboard" class="dashboard container" style="display:none">
-                <h2>Личный кабинет курсанта</h2>
+                <h2>🎓 Личный кабинет курсанта</h2>
                 <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Часы вождения</h3>
+                        <div id="studentHours"></div>
+                    </div>
                     <div class="dashboard-card">
                         <h3>Ближайшие занятия</h3>
                         <div id="studentSchedule"></div>
@@ -75,11 +86,15 @@
                 </div>
             </div>
 
+            <!-- Кабинет инструктора -->
             <div id="instructorDashboard" class="dashboard container" style="display:none">
-                <h2>Кабинет инструктора</h2>
+                <div class="dashboard-title-row">
+                    <h2>👨‍🏫 Кабинет инструктора</h2>
+                    <button type="button" class="btn btn-outline-dark" onclick="exportReportCsv()">📄 Выгрузить отчёт CSV</button>
+                </div>
                 <div class="dashboard-grid">
                     <div class="dashboard-card">
-                        <h3>Расписание на неделю</h3>
+                        <h3>Расписание на 2 недели</h3>
                         <div id="instructorSchedule"></div>
                     </div>
                     <div class="dashboard-card">
@@ -88,53 +103,53 @@
                     </div>
                 </div>
             </div>
-
-            <div id="adminDashboard" class="dashboard container" style="display:none">
-                <h2>Админ-панель</h2>
-                <div class="admin-section">
-                    <h3>Пользователи</h3>
-                    <div id="adminUsers"></div>
-                </div>
-                <div class="admin-section">
-                    <h3>Инструкторы</h3>
-                    <div id="adminInstructors"></div>
-                </div>
-                <div class="admin-section">
-                    <h3>Курсанты</h3>
-                    <div id="adminStudents"></div>
-                </div>
-                <div class="admin-section">
-                    <h3>Обратная связь</h3>
-                    <div id="adminFeedback"></div>
-                </div>
-            </div>
         </section>
 
+        <!-- Страница расписания -->
         <section id="schedulePage" class="page" style="display:none">
             <div class="container">
-                <h2>Расписание занятий</h2>
+                <h2>📅 Расписание занятий</h2>
                 <div id="scheduleContent">
-                    <p>Для просмотра расписания войдите в систему</p>
+                    <p class="muted">Для просмотра расписания войдите в систему</p>
                 </div>
             </div>
         </section>
 
+        <!-- Страница теста ПДД -->
+        <section id="quizPage" class="page" style="display:none">
+            <div class="container container-narrow">
+                <h2>🚦 Тест ПДД</h2>
+                <div id="quizContainer"></div>
+            </div>
+        </section>
+
+        <!-- Страница обратной связи -->
         <section id="feedbackPage" class="page" style="display:none">
             <div class="container">
-                <h2>Обратная связь</h2>
+                <h2>💬 Обратная связь</h2>
                 <form id="feedbackForm" class="feedback-form">
                     <div class="form-group">
                         <label for="feedbackSubject">Тема</label>
-                        <input type="text" id="feedbackSubject" required>
+                        <input type="text" id="feedbackSubject" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label for="feedbackMessage">Сообщение</label>
-                        <textarea id="feedbackMessage" rows="5" required></textarea>
+                        <textarea id="feedbackMessage" rows="5" required maxlength="5000"></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Отправить</button>
                 </form>
                 <div id="feedbackSuccess" style="display:none" class="alert alert-success">
                     Сообщение отправлено!
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница админ-панели -->
+        <section id="adminPage" class="page" style="display:none">
+            <div class="container">
+                <h2>⚙️ Админ-панель</h2>
+                <div id="adminContent">
+                    <p class="muted">Загрузка...</p>
                 </div>
             </div>
         </section>
@@ -147,12 +162,12 @@
             <h2>Вход в систему</h2>
             <form id="loginForm">
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="loginEmail" required>
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required autocomplete="username">
                 </div>
                 <div class="form-group">
-                    <label>Пароль</label>
-                    <input type="password" id="loginPassword" required>
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
                 </div>
                 <button type="submit" class="btn btn-primary">Войти</button>
             </form>
@@ -166,27 +181,28 @@
             <h2>Регистрация</h2>
             <form id="registerForm">
                 <div class="form-group">
-                    <label>ФИО</label>
-                    <input type="text" id="registerName" required>
+                    <label for="registerName">ФИО</label>
+                    <input type="text" id="registerName" required maxlength="255">
                 </div>
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="registerEmail" required>
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required autocomplete="username">
                 </div>
                 <div class="form-group">
-                    <label>Телефон</label>
-                    <input type="tel" id="registerPhone">
+                    <label for="registerPhone">Телефон</label>
+                    <input type="tel" id="registerPhone" maxlength="20" placeholder="+375291234567">
                 </div>
                 <div class="form-group">
-                    <label>Пароль (мин. 6 символов)</label>
-                    <input type="password" id="registerPassword" required minlength="6">
+                    <label for="registerPassword">Пароль (мин. 6 символов)</label>
+                    <input type="password" id="registerPassword" required minlength="6" autocomplete="new-password">
                 </div>
                 <div class="form-group">
-                    <label>Роль</label>
+                    <label for="registerRole">Я регистрируюсь как</label>
                     <select id="registerRole">
                         <option value="student">Курсант</option>
                         <option value="instructor">Инструктор</option>
                     </select>
+                    <p class="muted small">Администратора создаёт админ в панели управления.</p>
                 </div>
                 <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
             </form>
@@ -200,10 +216,14 @@
         </div>
     </footer>
 
+    <!-- Контейнер уведомлений -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/student.js"></script>
     <script src="js/instructor.js"></script>
     <script src="js/admin.js"></script>
+    <script src="js/quiz.js"></script>
 </body>
 </html>

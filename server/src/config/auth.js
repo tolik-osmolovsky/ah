@@ -4,6 +4,10 @@ const bcrypt = require('bcrypt');
 const JWT_SECRET = process.env.JWT_SECRET || 'secret_key';
 const JWT_EXPIRE = process.env.JWT_EXPIRE || '7d';
 
+if ((!process.env.JWT_SECRET || process.env.JWT_SECRET === 'secret_key') && process.env.NODE_ENV === 'production') {
+    console.warn('⚠️  JWT_SECRET не задан в .env — используется значение по умолчанию. Задайте свой секрет!');
+}
+
 // Хеширование пароля
 const hashPassword = async (password) => {
     const salt = await bcrypt.genSalt(10);

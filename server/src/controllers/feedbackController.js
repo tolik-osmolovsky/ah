@@ -15,7 +15,7 @@ exports.submitFeedback = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            feedback: result.rows[0]
+            feedback: result.rows[0],
         });
     } catch (error) {
         console.error('Submit feedback error:', error);
